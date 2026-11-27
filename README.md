@@ -790,7 +790,7 @@ source ./shell_tools/use_qiime_for_artifact.sh rep-seqs.qza
 * 親緣關係樹由 representative sequences 建立，tree tip 對應輸入序列既有的 Feature ID（ASV ID）
 * 計算 unweighted UniFrac、weighted UniFrac beta diversity 需要有根樹 `rooted-tree.qza`
 * 方法學: MAFFT → mask → FastTree → root
-* 目前採 de novo phylogenetic tree 建構方式，由 representative sequences 經 MAFFT alignment 與 FastTree 建樹，不依賴 taxonomy reference database（如 SILVA、Greengenes2）
+* 目前採 de novo phylogenetic tree 建構方式，由 representative sequences 經 MAFFT alignment 與 FastTree 建樹，不依賴 taxonomy reference database（如 SILVA、Greengenes2）[如果有dehost則會需要參考 taxonomy reference database]
 * 親緣關係樹不可合併專案使用
 
 <details>
