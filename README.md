@@ -2,11 +2,12 @@
 * 16S-based 基因定序上游分析流程使用說明，或是使用[舊流程觀看對照](./docs/old_sop.md)
 * 三代定序下機前處理使用[PacBio轉檔Fastq](./docs/pacbio_bam2fastq.md)
 
-* 20260903 updated
+* 20261218 updated
 ```
   + KTU方法分類 [20260805]
   + 可再現性紀錄優化、Citation [20260901]
   + 新增 GTDB full-length 分類器 [20260903]
+  + 新增 MetaCyc pathway [20261218]
 ```
 
 # Table of Contents:
@@ -1606,7 +1607,10 @@ JOB_TYPE=picrust_metagenome ./shell_tools/check_tmux_jobs.sh
   3. KEGG pathway abundance prediction
   4. KEGG pathway descriptions
   5. KEGG pathway contribution
-* `path_abun_contrib.tsv.gz` 可用於分析各 ASV / taxon 對 KEGG pathway abundance 的貢獻。
+  6. MetaCyc pathway abundance
+  7. MetaCyc pathway descriptions
+  8. MetaCyc pathway contribution
+* `path_abun_contrib.tsv.gz` 可用於分析各 ASV / taxon 對 KEGG/MetaCyc pathway abundance 的貢獻。
 
 <details>
 <summary><strong>Dehost使後用語法</strong></summary>
