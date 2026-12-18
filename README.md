@@ -463,15 +463,11 @@ CMD="qiime feature-classifier classify-consensus-vsearch \
 Citation [SILVA database]:
 ```
 Quast C, Pruesse E, Yilmaz P, Gerken J, Schweer T, Yarza P, Peplies J, Glöckner FO. The SILVA ribosomal RNA gene database project: improved data processing and web-based tools. Nucleic Acids Research. 2013;41(Database issue):D590–D596. DOI: 10.1093/nar/gks1219
-        
-        . 
 ```
 
 Citation [Silva taxonomic training data formatted for DADA2](https://zenodo.org/records/14169026):
 ```
 Callahan B. Silva taxonomic training data formatted for DADA2 (Silva version 138.2). Zenodo. 2024. DOI: 10.5281/zenodo.14169026
-        
-        .
 ```
 
 ### Option1: Naive Bayes 模型分類 (V3-V4) [Self-trained]
@@ -517,15 +513,11 @@ CMD="qiime feature-classifier classify-sklearn \
 Citation [GTDB database]:
 ```
 Donovan H Parks, Maria Chuvochina, Christian Rinke, Aaron J Mussig, Pierre-Alain Chaumeil, Philip Hugenholtz, GTDB: an ongoing census of bacterial and archaeal diversity through a phylogenetically consistent, rank normalized and complete genome-based taxonomy, Nucleic Acids Research, Volume 50, Issue D1, 7 January 2022, Pages D785–D794, https://doi.org/10.1093/nar/gkab776
-        
-        
 ```
 
 Citation [Genome Taxonomy Database (GTDB) pre-trained classifier]:
 ```
 Caporaso, J. G. (2026). Genome Taxonomy Database (GTDB) pre-trained classifiers for QIIME 2 (Version 2026.7.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.21619532
-        
-        
 ```
 
 
@@ -686,17 +678,17 @@ Dehost 以 representative sequences 對宿主 reference genome 進行比對， �
 ## Citation
 Citation [Bowtie2]:
 ```
-Langmead B, Salzberg SL. Fast gapped-read alignment with Bowtie 2. Nature Methods. 2012;9:357–359. DOI: 10.1038/nmeth.1923.
+Langmead B, Salzberg SL. Fast gapped-read alignment with Bowtie 2. Nature Methods. 2012;9:357–359. DOI: 10.1038/nmeth.1923
 ```
 
 Citation [Samtools]:
 ```
-Danecek P, Bonfield JK, Liddle J, et al. Twelve years of SAMtools and BCFtools. GigaScience. 2021;10(2):giab008. DOI: 10.1093/gigascience/giab008.
+Danecek P, Bonfield JK, Liddle J, et al. Twelve years of SAMtools and BCFtools. GigaScience. 2021;10(2):giab008. DOI: 10.1093/gigascience/giab008
 ```
 
 Citation [SeqKit]:
 ```
-Shen W, Le S, Li Y, Hu F. SeqKit: A Cross-Platform and Ultrafast Toolkit for FASTA/Q File Manipulation. PLoS ONE. 2016;11(10):e0163962. DOI: 10.1371/journal.pone.0163962.
+Shen W, Le S, Li Y, Hu F. SeqKit: A Cross-Platform and Ultrafast Toolkit for FASTA/Q File Manipulation. PLoS ONE. 2016;11(10):e0163962. DOI: 10.1371/journal.pone.0163962
 ```
 
 ### Host reference genome
@@ -1444,13 +1436,18 @@ KEGG 功能:
 
 Citation [PICRUSt2]:
 ```
-Douglas GM, Maffei VJ, Zaneveld JR, Yurgel SN, Brown JR, Taylor CM, Huttenhower C, Langille MGI. PICRUSt2 for prediction of metagenome functions. Nature Biotechnology. 2020;38:685–688. DOI: 10.1038/s41587-020-0548-6.
+Douglas GM, Maffei VJ, Zaneveld JR, Yurgel SN, Brown JR, Taylor CM, Huttenhower C, Langille MGI. PICRUSt2 for prediction of metagenome functions. Nature Biotechnology. 2020;38:685–688. DOI: 10.1038/s41587-020-0548-6
 ```
 
 Citation [PICRUSt2-SC]:
 ```
 Wright RJ, Langille MGI. PICRUSt2-SC: an update to the reference database used for functional prediction within PICRUSt2.
-Bioinformatics. 2025;41(5):btaf269. DOI: 10.1093/bioinformatics/btaf269.
+Bioinformatics. 2025;41(5):btaf269. DOI: 10.1093/bioinformatics/btaf269
+```
+
+Citation [MetaCyc]:
+```
+Caspi et al. (2020). The MetaCyc database of metabolic pathways and enzymes — a 2019 update. Nucleic Acids Research, 48, D445–D453.  ⁠DOI: 10.1093/nar/gkz862
 ```
 
 ## 啟動PICRUSt2 package
