@@ -1,55 +1,23 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# 自動啟動與 PacBio artifacts 相容的 QIIME 2 環境。
+# 直接讀取 QZA 封裝內的原始資料，不依賴 QIIME 2 plugin。
 # 用法：./shell_tools/export_pacbio_results.sh [project_dir]
 PROJECT_DIR="${1:-$(pwd)}"
 PROJECT_DIR="$(cd "$PROJECT_DIR" && pwd)"
-QIIME_ENV="${QIIME_ENV:-qiime2-2024.5}"
 
-# 檢查 Conda 並初始化非互動式 shell 的 activate 功能。
-if ! command -v conda >/dev/null 2>&1; then
-    echo "[ERROR] 找不到 conda；請確認 Conda 已安裝並加入 PATH。" >&2
-    exit 1
-fi
-if ! CONDA_BASE="$(conda info --base)" || [ ! -r "$CONDA_BASE/etc/profile.d/conda.sh" ]; then
-    echo "[ERROR] 無法定位 Conda 初始化腳本。" >&2
-    exit 1
-fi
-# Conda activation hooks 可能使用尚未定義的變數。
-set +u
-source "$CONDA_BASE/etc/profile.d/conda.sh"
-if ! conda activate "$QIIME_ENV"; then
-    echo "[ERROR] 無法啟動 Conda 環境：$QIIME_ENV" >&2
-    exit 1
-fi
-set -u
-hash -r
-
-echo "[INFO] CONDA_ENV = ${CONDA_DEFAULT_ENV:-unknown}"
-echo "[INFO] CONDA_PREFIX = ${CONDA_PREFIX:-unknown}"
-# 確認 Python 與 QIIME 2 來自已啟動的環境；BIOM CLI 可使用系統版本。
-for cmd in python qiime; do
-    if ! tool_path="$(command -v "$cmd")"; then
-        echo "[ERROR] 環境 $QIIME_ENV 缺少 $cmd。" >&2
+# 檢查目前環境的 Python 3 與 BIOM CLI；不需要切換 Conda 環境。
+for cmd in python3 biom; do
+    if ! command -v "$cmd" >/dev/null 2>&1; then
+        echo "[ERROR] 找不到 $cmd。" >&2
         exit 1
     fi
-    case "$tool_path" in
-        "$CONDA_PREFIX"/bin/*) echo "[OK] $cmd: $tool_path" ;;
-        *) echo "[ERROR] $cmd 不在指定 Conda 環境內：$tool_path" >&2; exit 1 ;;
-    esac
+    echo "[OK] $cmd: $(command -v "$cmd")"
 done
-if ! command -v biom >/dev/null 2>&1; then
-    echo "[ERROR] 找不到 BIOM CLI。" >&2
-    exit 1
-fi
-echo "[OK] biom: $(command -v biom)"
-if ! qiime --version || ! biom --version; then
-    echo "[ERROR] QIIME 2 或 BIOM 無法正常執行。" >&2
-    exit 1
-fi
+python3 --version
+biom --version
 
-python - "$PROJECT_DIR" <<'PY'
+python3 - "$PROJECT_DIR" <<'PY'
 from pathlib import Path
 import csv
 import os
@@ -60,6 +28,8 @@ import tempfile
 from collections import Counter
 
 import re
+from zipfile import ZipFile
+from uuid import UUID
 
 project = Path(sys.argv[1])
 results = project / 'pacbio_results'
@@ -82,6 +52,28 @@ expected = set(exports) | set(links)
 
 def run(*args):
     subprocess.run(args, check=True)
+
+
+# 僅讀取已確認的 UUID/data/ 檔案，不解壓其他內容或 provenance。
+# ZIP 讀取至 EOF 時會檢查該成員的 CRC；不等同 QIIME 2 artifact validate。
+def extract_qza(source, filename, destination):
+    with ZipFile(source) as archive:
+        matches = [entry for entry in archive.infolist()
+                   if len(entry.filename.split('/')) == 3
+                   and entry.filename.split('/')[1:] == ['data', filename]
+                   and not entry.is_dir()]
+        if len(matches) != 1:
+            raise ValueError(f'QZA 內部資料檔案不存在或不唯一：{source}: {filename}')
+        entry = matches[0]
+        root = entry.filename.split('/')[0]
+        UUID(root)
+        if f'{root}/VERSION' not in archive.namelist() or f'{root}/metadata.yaml' not in archive.namelist():
+            raise ValueError(f'QZA 缺少封裝 metadata：{source}')
+        if entry.file_size == 0:
+            raise ValueError(f'QZA 資料檔案為空：{source}')
+        with archive.open(entry) as src, destination.open('wb') as dst:
+            shutil.copyfileobj(src, dst)
+        print(f'[OK] Extracted: {source.name} -> {filename}')
 
 
 def validate_ids(label, ids, reference):
@@ -159,13 +151,12 @@ def main():
         stage = tmp / 'fylab_exported'
         stage.mkdir()
         for name, (source, filename) in exports.items():
-            dest = tmp / name
-            run('qiime', 'tools', 'export', '--input-path', str(results / source), '--output-path', str(dest))
-            artifact = dest / filename
             if name == 'otu.tsv':
+                artifact = tmp / filename
+                extract_qza(results / source, filename, artifact)
                 run('biom', 'convert', '-i', str(artifact), '-o', str(stage / name), '--to-tsv')
             else:
-                shutil.copyfile(artifact, stage / name)
+                extract_qza(results / source, filename, stage / name)
         # 相對路徑以最終輸出位置計算，而非暫存位置。
         # BIOM CLI 的 TSV 含註解列及 #OTU ID 表頭；直接讀取轉換後的 ID。
         with (stage / 'otu.tsv').open(encoding='utf-8-sig', newline='') as f:
