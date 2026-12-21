@@ -357,7 +357,7 @@ MODE=official ./shell_tools/collect_pacbio_output.sh .
 ```
 
 2. 遇到無法下載`pacbio_results`:
-* 
+* 專案根目錄執行
 ```bash
 ./shell_tools/repair_pacbio_links.sh
 ```
