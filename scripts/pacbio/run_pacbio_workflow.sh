@@ -129,6 +129,7 @@ main() {
     echo "[INFO] CPU                = ${CPU}"
     echo "[INFO] RESUME             = ${RESUME}"
     echo "[INFO] RUN_IN_TMUX        = ${RUN_IN_TMUX}"
+    echo "[INFO] PUBLISH_DIR_MODE   = rellink"
     echo "[INFO] EXTRA_ARGS         = ${EXTRA_ARGS}"
     echo "[INFO] TIMEZONE           = ${TIMEZONE}"
     echo "[INFO] NXF_CONDA_CACHEDIR = ${NXF_CONDA_CACHEDIR}"
@@ -203,6 +204,7 @@ EOSTATUS
 
 trap 'finish \$?' EXIT
 
+# 正式輸出採用相對路徑符號連結，避免重複占用空間；搬移時須保留 work 與專案結構。
 nextflow run "${WORKFLOW_DIR}/main.nf" \
   --input "${SAMPLES_TSV}" \
   --metadata "${METADATA_TSV}" \
@@ -215,6 +217,7 @@ nextflow run "${WORKFLOW_DIR}/main.nf" \
   -with-timeline "${TIMELINE_FILE}" \
   ${resume_flag} \
   ${EXTRA_ARGS} \
+  --publish_dir_mode rellink \
   > "${STDOUT_LOG}" 2> "${STDERR_LOG}"
 EOF
 
