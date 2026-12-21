@@ -23,7 +23,9 @@ Pre-upstream[專案流程]
 * 透過「環形一致性定序（CCS）」技術，將單一 DNA 分子重複讀取並校正，廣泛應用於基因組組裝、變異檢測、以及單倍型定相。
 
 ![hifi reads](../img/hifi_reads.png)
-* [Wenger, A.M., Peluso, P., Rowell, W.J. et al. Accurate circular consensus long-read sequencing improves variant detection and assembly of a human genome. Nat Biotechnol 37, 1155–1162 (2019)](https://doi.org/10.1038/s41587-019-0217-9)
+* [Wenger, A.M., Peluso, P., Rowell, W.J. et al. Accurate circular consensus long-read sequencing improves variant detection and assembly of a human genome. Nat Biotechnol 37, 1155–1162 (2019)](https://doi.org/10.1038/s41587-019-0217-9
+        
+        )
 
 <p align="center"><a href="#PacBio-HiFi-16S-pre-upstream-SOP">Top</a></p>
 
@@ -227,8 +229,9 @@ sample2 Treatment
 6. ASV merge / filter / QC
 7. Rarefaction 與 diversity 相關輸出
 8. Taxonomy classification
-    * dada2_assignTax = Naive Bayes：會產出 `best_taxonomy_withDB.tsv`、`best_tax_merged_freq_tax.tsv`、`feature-table-tax.biom`
+    * dada2_assignTax = Naive Bayes：會產出 `best_taxonomy_withDB.tsv`、`best_tax_merged_freq_tax.tsv`、`feature-table-tax.biom`、`dada2-ccs_table_filtered.qza` as `otu.tsv`、`otu.tsvdada2-ccs_rep_filtered.qza` as `rep-seqs.fasta`
     * class_tax = VSEARCH：會產出 `vsearch_merged_freq_tax.tsv`、`feature-table-tax_vsearch.biom`、`taxonomy_barplot_vsearch.qzv`
+    * phylogeny_diversity: `phylotree_mafft_rooted.nwk` as `rooted_tree.nwk`、`phylotree_mafft_unrooted.qza` as `unrooted_tree.nwk`
 9. export biom
 10. barplot / report
 
