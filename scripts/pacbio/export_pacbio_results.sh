@@ -39,7 +39,7 @@ output = results / 'fylab_exported'
 exports = {
     'otu_table.tsv': ('dada2/dada2-ccs_table_filtered.qza', 'feature-table.biom'),
     'taxonomy.tsv': ('results/best_tax.qza', 'taxonomy.tsv'),
-    'rep-seqs.fasta': ('dada2/dada2-ccs_rep_filtered.qza', 'dna-sequences.fasta'),
+    'dna-sequences.fasta': ('dada2/dada2-ccs_rep_filtered.qza', 'dna-sequences.fasta'),
     'unrooted_tree.nwk': ('results/phylogeny_diversity/phylotree_mafft_unrooted.qza', 'tree.nwk'),
 }
 links = {
@@ -143,7 +143,7 @@ def main():
         raise ValueError('來源不存在或不可讀；若為失效連結，先執行 repair_pacbio_links.sh：\n' + '\n'.join(missing))
     if output.is_symlink() or (output.exists() and not output.is_dir()):
         raise ValueError(f'輸出位置不是一般資料夾：{output}')
-    if output.exists() and any(p.name not in (expected | {'otu.tsv'}) or (p.is_dir() and not p.is_symlink()) for p in output.iterdir()):
+    if output.exists() and any(p.name not in (expected | {'otu.tsv', 'rep-seqs.fasta'}) or (p.is_dir() and not p.is_symlink()) for p in output.iterdir()):
         raise ValueError('既有輸出含非預期項目，為保護資料停止覆寫。')
     # 暫存與正式輸出位於相同檔案系統；全部轉換成功才更新。
     with tempfile.TemporaryDirectory(prefix='.fylab-export-', dir=results) as tmp:
@@ -177,8 +177,8 @@ def main():
             raise ValueError('BIOM TSV 無 ASV 或含重複 ASV / sample ID。')
         print(f'[INFO] ASVs: {len(reference)}; samples: {len(sample_ids)}')
         checks = [validate_ids('taxonomy.tsv', tsv_ids(stage / 'taxonomy.tsv'), reference)]
-        fasta_ids = [line[1:].strip().split()[0] for line in (stage / 'rep-seqs.fasta').open() if line.startswith('>')]
-        checks.append(validate_ids('rep-seqs.fasta', fasta_ids, reference))
+        fasta_ids = [line[1:].strip().split()[0] for line in (stage / 'dna-sequences.fasta').open() if line.startswith('>')]
+        checks.append(validate_ids('dna-sequences.fasta', fasta_ids, reference))
         for name, path in [('rooted_tree.nwk', results / links['rooted_tree.nwk']), ('unrooted_tree.nwk', stage / 'unrooted_tree.nwk')]:
             checks.append(validate_ids(name, newick_tips(path), reference))
         # 官方附加表保留原始格式；欄位版本可能不同，不任意推斷或重排。
