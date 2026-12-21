@@ -37,7 +37,7 @@ output = results / 'fylab_exported'
 
 # 固定採用官方整合 Naive Bayes 分類結果，不混用 VSEARCH。
 exports = {
-    'otu.tsv': ('dada2/dada2-ccs_table_filtered.qza', 'feature-table.biom'),
+    'otu_table.tsv': ('dada2/dada2-ccs_table_filtered.qza', 'feature-table.biom'),
     'taxonomy.tsv': ('results/best_tax.qza', 'taxonomy.tsv'),
     'rep-seqs.fasta': ('dada2/dada2-ccs_rep_filtered.qza', 'dna-sequences.fasta'),
     'unrooted_tree.nwk': ('results/phylogeny_diversity/phylotree_mafft_unrooted.qza', 'tree.nwk'),
@@ -143,7 +143,7 @@ def main():
         raise ValueError('來源不存在或不可讀；若為失效連結，先執行 repair_pacbio_links.sh：\n' + '\n'.join(missing))
     if output.is_symlink() or (output.exists() and not output.is_dir()):
         raise ValueError(f'輸出位置不是一般資料夾：{output}')
-    if output.exists() and any(p.name not in expected or (p.is_dir() and not p.is_symlink()) for p in output.iterdir()):
+    if output.exists() and any(p.name not in (expected | {'otu.tsv'}) or (p.is_dir() and not p.is_symlink()) for p in output.iterdir()):
         raise ValueError('既有輸出含非預期項目，為保護資料停止覆寫。')
     # 暫存與正式輸出位於相同檔案系統；全部轉換成功才更新。
     with tempfile.TemporaryDirectory(prefix='.fylab-export-', dir=results) as tmp:
@@ -151,7 +151,7 @@ def main():
         stage = tmp / 'fylab_exported'
         stage.mkdir()
         for name, (source, filename) in exports.items():
-            if name == 'otu.tsv':
+            if name == 'otu_table.tsv':
                 artifact = tmp / filename
                 extract_qza(results / source, filename, artifact)
                 run('biom', 'convert', '-i', str(artifact), '-o', str(stage / name), '--to-tsv')
@@ -159,7 +159,7 @@ def main():
                 extract_qza(results / source, filename, stage / name)
         # 相對路徑以最終輸出位置計算，而非暫存位置。
         # BIOM CLI 的 TSV 含註解列及 #OTU ID 表頭；直接讀取轉換後的 ID。
-        with (stage / 'otu.tsv').open(encoding='utf-8-sig', newline='') as f:
+        with (stage / 'otu_table.tsv').open(encoding='utf-8-sig', newline='') as f:
             rows = csv.reader(f, delimiter='\t')
             header = next((row for row in rows if row and row[0] == '#OTU ID'), None)
             if not header or len(header) < 2:
