@@ -181,7 +181,9 @@ curl -O https://raw.githubusercontent.com/bing020815/FYLab/main/scripts/pacbio/m
 curl -O https://raw.githubusercontent.com/bing020815/FYLab/main/scripts/pacbio/run_pacbio_workflow.sh
 curl -O https://raw.githubusercontent.com/bing020815/FYLab/main/scripts/pacbio/check_pacbio_sessions.sh
 curl -O https://raw.githubusercontent.com/bing020815/FYLab/main/scripts/pacbio/collect_pacbio_output.sh
-chmod +x make_manifest_pacbio.sh run_pacbio_workflow.sh check_pacbio_sessions.sh collect_pacbio_output.sh
+curl -O https://raw.githubusercontent.com/bing020815/FYLab/main/scripts/pacbio/repair_pacbio_links.sh
+curl -O https://raw.githubusercontent.com/bing020815/FYLab/main/scripts/pacbio/export_pacbio_results.sh
+chmod +x make_manifest_pacbio.sh run_pacbio_workflow.sh check_pacbio_sessions.sh collect_pacbio_output.sh repair_pacbio_links.sh export_pacbio_results.sh
 cd ..
 ```
 
@@ -254,22 +256,30 @@ sample2 Treatment
 
 Citation [QIIME 2]:
 ```
-Bolyen E, Rideout JR, Dillon MR, et al. Reproducible, interactive, scalable and extensible microbiome data science using QIIME 2. Nature Biotechnology. 2019;37:852–857. DOI: 10.1038/s41587-019-0209-9.
+Bolyen E, Rideout JR, Dillon MR, et al. Reproducible, interactive, scalable and extensible microbiome data science using QIIME 2. Nature Biotechnology. 2019;37:852–857. DOI: 10.1038/s41587-019-0209-9
+        
+        .
 ```
 
 Citation [DADA2]:
 ```
-Callahan BJ, McMurdie PJ, Rosen MJ, Han AW, Johnson AJA, Holmes SP. DADA2: High-resolution sample inference from Illumina amplicon data. Nature Methods. 2016;13:581–583. DOI: 10.1038/nmeth.3869.
+Callahan BJ, McMurdie PJ, Rosen MJ, Han AW, Johnson AJA, Holmes SP. DADA2: High-resolution sample inference from Illumina amplicon data. Nature Methods. 2016;13:581–583. DOI: 10.1038/nmeth.3869
+        
+        .
 ```
 
 Citation [Cutadapt]:
 ```
-Martin M. Cutadapt removes adapter sequences from high-throughput sequencing reads. EMBnet.journal. 2011;17(1):10–12. DOI: 10.14806/ej.17.1.200.
+Martin M. Cutadapt removes adapter sequences from high-throughput sequencing reads. EMBnet.journal. 2011;17(1):10–12. DOI: 10.14806/ej.17.1.200
+        
+        .
 ```
 
 Citation [SeqKit]:
 ```
-Shen W, Le S, Li Y, Hu F. SeqKit: A Cross-Platform and Ultrafast Toolkit for FASTA/Q File Manipulation. PLoS ONE. 2016;11(10):e0163962. DOI: 10.1371/journal.pone.0163962.
+Shen W, Le S, Li Y, Hu F. SeqKit: A Cross-Platform and Ultrafast Toolkit for FASTA/Q File Manipulation. PLoS ONE. 2016;11(10):e0163962. DOI: 10.1371/journal.pone.0163962
+        
+        .
 ```
 
 ## Step1. 啟動執行 workflow
@@ -329,13 +339,27 @@ PacBio workflow 完成後，可依需求選擇兩種整理模式：
 
 <details>
 <summary><strong>使用官方分類模型結果</strong></summary>
- 
+
+1-1. 走`專案跟目錄`流程:
 * 用官方的 Naive Bayes classifier 分類結果接續後面的 Downstream Analysis
 * Naive-Bayes classifier 來做分類會同時使用 3 個資料庫: GreenGenes2、GTDB、Silva
 * 優先順序是 GG2 → GTDB → Silva
 * 先嘗試做 species level，如果不行再做 genus level
 ```bash
 MODE=official ./shell_tools/collect_pacbio_output.sh .
+```
+
+1-2. 走`pacbio_results/fylab_exported`流程:
+* 用官方的 Naive Bayes classifier 分類結果接續後面的 Downstream Analysis
+* 只有要做到`otu.tsv``taxonomy.tsv`、`taxonomy_withDB.tsv`、`merged_freq_tax.tsv`、`rep-seqs.fasta`、`rooted_tree.nwk`、`unrooted_tree.nwk`
+```bash
+./shell_tools/export_pacbio_results.sh .
+```
+
+2. 遇到無法下載`pacbio_results`:
+* 
+```bash
+./shell_tools/repair_pacbio_links.sh
 ```
 </details>
 
