@@ -221,19 +221,36 @@ sample2 Treatment
 * 目前版本: `Nextflow version 25.10.4`
 
 0. 內層分析環境建立
-1. cutadapt primer trimming 與方向統一
+1. Cutadapt primer trimming 與方向統一
 2. 初始 FASTQ QC
 3. samples.tsv 與 metadata.tsv
 4. QIIME 2 import / demux summarize
 5. DADA2 denoise 生成 ASV
 6. ASV merge / filter / QC
-7. Rarefaction 與 diversity 相關輸出
+    * `dada2-ccs_table_filtered.qza`：ASV abundance table，可轉換為 `otu.tsv`
+    * `dada2-ccs_rep_filtered.qza`：ASV representative sequences，可匯出為 `rep-seqs.fasta`
+7. Phylogeny / Rarefaction / Diversity
+    * `mafft_alignment.qza`：Multiple sequence alignment
+    * `mafft_alignment_masked.qz`a：Masked multiple sequence alignment
+    * `phylotree_mafft_rooted.qza`：Rooted phylogenetic tree
+    * `phylotree_mafft_rooted.nwk`：Rooted phylogenetic tree（Newick format），對應 `rooted_tree.nwk`
+    * `phylotree_mafft_unrooted.qza`：Unrooted phylogenetic tree，可匯出為 `unrooted_tree.nwk`
+    * `core-metrics-diversity/`：Alpha diversity 與 Beta diversity 分析結果
+    * `alpha-rarefaction-curves.qzv`：Alpha rarefaction curves
 8. Taxonomy classification
-    * dada2_assignTax = Naive Bayes：會產出 `best_taxonomy_withDB.tsv`、`best_tax_merged_freq_tax.tsv`、`feature-table-tax.biom`、`dada2-ccs_table_filtered.qza` as `otu.tsv`、`otu.tsvdada2-ccs_rep_filtered.qza` as `rep-seqs.fasta`
-    * class_tax = VSEARCH：會產出 `vsearch_merged_freq_tax.tsv`、`feature-table-tax_vsearch.biom`、`taxonomy_barplot_vsearch.qzv`
-    * phylogeny_diversity: `phylotree_mafft_rooted.nwk` as `rooted_tree.nwk`、`phylotree_mafft_unrooted.qza` as `unrooted_tree.nwk`
-9. export biom
-10. barplot / report
+    * dada2_assignTax = Naive Bayes
+        * `best_taxonomy.tsv`：整合 taxonomy 分類結果
+        * `best_taxonomy_withDB.tsv`：包含分類資料庫來源的 taxonomy
+        * `best_tax_merged_freq_tax.tsv`：ASV abundance 與 taxonomy 整合表
+        * `best_tax.qza`：QIIME 2 taxonomy artifact
+        * `feature-table-tax.biom`：包含 taxonomy 資訊的 BIOM abundance table
+    * class_tax = VSEARCH
+        * `taxonomy.vsearch.qza`：QIIME 2 taxonomy artifact
+        * `vsearch_merged_freq_tax.tsv`：ASV abundance 與 taxonomy 整合表
+        * `feature-table-tax_vsearch.biom`：包含 taxonomy 資訊的 BIOM abundance table
+        * `taxonomy_barplot_vsearch.qzv`：Taxonomy barplot
+9. Export BIOM
+10. Barplot / Report
 
 Citation [QIIME 2]:
 ```
