@@ -229,8 +229,8 @@ sample2 Treatment
 4. QIIME 2 import / demux summarize
 5. DADA2 denoise 生成 ASV
 6. ASV merge / filter / QC
-    * `dada2-ccs_table_filtered.qza`：ASV abundance table，可轉換為 `otu.tsv`
-    * `dada2-ccs_rep_filtered.qza`：ASV representative sequences，可匯出為 `rep-seqs.fasta`
+    * `dada2-ccs_table_filtered.qza`：ASV abundance table，可轉換為 `otu_table.tsv`
+    * `dada2-ccs_rep_filtered.qza`：ASV representative sequences，可匯出為 `rep-seqs.fasta` or `dna-sequences.fasta`
 7. Phylogeny / Rarefaction / Diversity
     * `mafft_alignment.qza`：Multiple sequence alignment
     * `mafft_alignment_masked.qz`a：Masked multiple sequence alignment
@@ -258,12 +258,16 @@ Citation [QIIME 2]:
 ```
 Bolyen E, Rideout JR, Dillon MR, et al. Reproducible, interactive, scalable and extensible microbiome data science using QIIME 2. Nature Biotechnology. 2019;37:852–857. DOI: 10.1038/s41587-019-0209-9
         
+        
+        
         .
 ```
 
 Citation [DADA2]:
 ```
 Callahan BJ, McMurdie PJ, Rosen MJ, Han AW, Johnson AJA, Holmes SP. DADA2: High-resolution sample inference from Illumina amplicon data. Nature Methods. 2016;13:581–583. DOI: 10.1038/nmeth.3869
+        
+        
         
         .
 ```
@@ -272,12 +276,16 @@ Citation [Cutadapt]:
 ```
 Martin M. Cutadapt removes adapter sequences from high-throughput sequencing reads. EMBnet.journal. 2011;17(1):10–12. DOI: 10.14806/ej.17.1.200
         
+        
+        
         .
 ```
 
 Citation [SeqKit]:
 ```
 Shen W, Le S, Li Y, Hu F. SeqKit: A Cross-Platform and Ultrafast Toolkit for FASTA/Q File Manipulation. PLoS ONE. 2016;11(10):e0163962. DOI: 10.1371/journal.pone.0163962
+        
+        
         
         .
 ```
